@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Задачи - Вариант 13</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .function-selector {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .input-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .param-inputs {
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border: 1px solid #cce5ff;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin: 10px 0;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .result {
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-left: 5px solid #4CAF50;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            display: none;
+        }
+        .function-info {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+        code {
+            background: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+        .function-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .function-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .function-card:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .function-card.active {
+            background: #d4edda;
+            border-color: #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Тестирование функций JavaScript</h1>
+        <h2>Вариант 13</h2>
+        
+        <div class="function-list">
+            <div class="function-card" onclick="selectFunction('multiply')" id="card-multiply">
+                <strong>multiply(a, b)</strong><br>
+                Умножение двух чисел
+            </div>
+            <div class="function-card" onclick="selectFunction('repeatTwice')" id="card-repeatTwice">
+                <strong>repeatTwice(str)</strong><br>
+                Удвоение строки
+            </div>
+            <div class="function-card" onclick="selectFunction('andNot')" id="card-andNot">
+                <strong>andNot(a, b)</strong><br>
+                Логическое "И НЕ"
+            </div>
+            <div class="function-card" onclick="selectFunction('isValueEqual')" id="card-isValueEqual">
+                <strong>isValueEqual(obj, key, value)</strong><br>
+                Проверка значения свойства
+            </div>
+            <div class="function-card" onclick="selectFunction('createArray')" id="card-createArray">
+                <strong>createArray(start, end)</strong><br>
+                Создание массива чисел
+            </div>
+            <div class="function-card" onclick="selectFunction('countNegatives')" id="card-countNegatives">
+                <strong>countNegatives(array)</strong><br>
+                Подсчёт отрицательных чисел
+            </div>
+            <div class="function-card" onclick="selectFunction('doubleElements')" id="card-doubleElements">
+                <strong>doubleElements(array)</strong><br>
+                Удвоение элементов массива
+            </div>
+        </div>
+        
+        <div class="function-selector">
+            <h3>🔧 Выберите функцию для тестирования:</h3>
+            <select id="functionSelect" onchange="onFunctionSelect()">
+                <option value="">-- Выберите функцию --</option>
+                <option value="multiply">multiply(a, b) - Умножение чисел</option>
+                <option value="repeatTwice">repeatTwice(str) - Удвоение строки</option>
+                <option value="andNot">andNot(a, b) - Логическое "И НЕ"</option>
+                <option value="isValueEqual">isValueEqual(obj, key, value) - Проверка значения свойства</option>
+                <option value="createArray">createArray(start, end) - Создание массива чисел</option>
+                <option value="countNegatives">countNegatives(array) - Подсчёт отрицательных чисел</option>
+                <option value="doubleElements">doubleElements(array) - Удвоение элементов массива</option>
+            </select>
+        </div>
+        
+        <div id="functionInfo" class="function-info" style="display: none;">
+            <h3>📝 Описание функции:</h3>
+            <p id="description"></p>
+            <p><strong>Синтаксис:</strong> <code id="syntax"></code></p>
+        </div>
+        
+        <div id="inputContainer" class="param-inputs" style="display: none;">
+            <h3>📥 Введите параметры:</h3>
+            <div id="parameterInputs"></div>
+            <button onclick="executeFunction()">🚀 Выполнить функцию</button>
+        </div>
+        
+        <div id="resultContainer" class="result">
+            <h3>📊 Результат:</h3>
+            <div id="resultOutput"></div>
+            <div id="consoleOutput" style="margin-top: 10px; font-size: 14px; color: #666;"></div>
+        </div>
+        
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+            <h3>💡 Примеры использования в консоли:</h3>
+            <p>Откройте консоль разработчика (F12) и попробуйте:</p>
+            <code>multiply(5, 3) // вернет 15</code><br>
+            <code>repeatTwice("hello") // вернет "hellohello"</code><br>
+            <code>createArray(1, 5) // вернет [1, 2, 3, 4, 5]</code>
+        </div>
+    </div>
+    
+    <!-- Подключаем наш JavaScript файл -->
+    <script src="script.js"></script>
+    
+    <script>
+        let currentFunction = '';
+        
+        // Карта описаний функций
+        const functionDescriptions = {
+            multiply: {
+                desc: "Умножает два числа и возвращает результат.",
+                syntax: "multiply(a, b)",
+                params: [
+                    { name: "a", label: "Первое число", type: "number", placeholder: "Введите число" },
+                    { name: "b", label: "Второе число", type: "number", placeholder: "Введите число" }
+                ]
+            },
+            repeatTwice: {
+                desc: "Повторяет строку два раза.",
+                syntax: "repeatTwice(str)",
+                params: [
+                    { name: "str", label: "Строка", type: "text", placeholder: "Введите текст" }
+                ]
+            },
+            andNot: {
+                desc: "Логическая операция 'И НЕ' (a И НЕ b).",
+                syntax: "andNot(a, b)",
+                params: [
+                    { name: "a", label: "Первое логическое значение", type: "checkbox", labelText: "true" },
+                    { name: "b", label: "Второе логическое значение", type: "checkbox", labelText: "true" }
+                ]
+            },
+            isValueEqual: {
+                desc: "Проверяет, равно ли значение свойства объекта заданному значению.",
+                syntax: "isValueEqual(obj, key, value)",
+                params: [
+                    { name: "obj", label: "Объект (JSON)", type: "text", placeholder: '{"name": "John", "age": 25}' },
+                    { name: "key", label: "Ключ свойства", type: "text", placeholder: "age" },
+                    { name: "value", label: "Значение для проверки", type: "text", placeholder: "25" }
+                ]
+            },
+            createArray: {
+                desc: "Создаёт массив чисел от start до end включительно.",
+                syntax: "createArray(start, end)",
+                params: [
+                    { name: "start", label: "Начальное число", type: "number", placeholder: "1" },
+                    { name: "end", label: "Конечное число", type: "number", placeholder: "5" }
+                ]
+            },
+            countNegatives: {
+                desc: "Подсчитывает количество отрицательных чисел в массиве.",
+                syntax: "countNegatives(array)",
+                params: [
+                    { name: "array", label: "Массив чисел (через запятую)", type: "text", placeholder: "1, -2, 3, -4, 5" }
+                ]
+            },
+            doubleElements: {
+                desc: "Удваивает каждый элемент массива.",
+                syntax: "doubleElements(array)",
+                params: [
+                    { name: "array", label: "Массив чисел (через запятую)", type: "text", placeholder: "1, 2, 3, 4, 5" }
+                ]
+            }
+        };
+        
+        function selectFunction(funcName) {
+            document.getElementById('functionSelect').value = funcName;
+            onFunctionSelect();
+        }
+        
+        function onFunctionSelect() {
+            const select = document.getElementById('functionSelect');
+            currentFunction = select.value;
+            
+            // Сбросить выделение всех карточек
+            document.querySelectorAll('.function-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Выделить выбранную карточку
+            if (currentFunction) {
+                document.getElementById(`card-${currentFunction}`).classList.add('active');
+            }
+            
+            if (!currentFunction) {
+                document.getElementById('functionInfo').style.display = 'none';
+                document.getElementById('inputContainer').style.display = 'none';
+                document.getElementById('resultContainer').style.display = 'none';
+                return;
+            }
+            
+            const funcInfo = functionDescriptions[currentFunction];
+            
+            // Показать информацию о функции
+            document.getElementById('description').textContent = funcInfo.desc;
+            document.getElementById('syntax').textContent = funcInfo.syntax;
+            document.getElementById('functionInfo').style.display = 'block';
+            
+            // Создать поля для ввода параметров
+            const paramContainer = document.getElementById('parameterInputs');
+            paramContainer.innerHTML = '';
+            
+            funcInfo.params.forEach(param => {
+                const div = document.createElement('div');
+                div.className = 'input-group';
+                
+                if (param.type === 'checkbox') {
+                    div.innerHTML = `
+                        <label>${param.label}</label>
+                        <div>
+                            <input type="checkbox" id="${param.name}" style="width: auto; margin-right: 5px;">
+                            <label for="${param.name}" style="display: inline; font-weight: normal;">${param.labelText}</label>
+                        </div>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <label for="${param.name}">${param.label}</label>
+                        <input type="${param.type}" 
+                               id="${param.name}" 
+                               placeholder="${param.placeholder || ''}"
+                               ${param.type === 'number' ? 'step="any"' : ''}>
+                    `;
+                }
+                
+                paramContainer.appendChild(div);
+            });
+            
+            document.getElementById('inputContainer').style.display = 'block';
+            document.getElementById('resultContainer').style.display = 'none';
+        }
+        
+        function executeFunction() {
+            if (!currentFunction) return;
+            
+            const funcInfo = functionDescriptions[currentFunction];
+            const params = [];
+            
+            try {
+                funcInfo.params.forEach(param => {
+                    const input = document.getElementById(param.name);
+                    let value;
+                    
+                    switch (currentFunction) {
+                        case 'multiply':
+                        case 'createArray':
+                            value = parseFloat(input.value);
+                            break;
+                        case 'andNot':
+                            value = input.checked;
+                            break;
+                        case 'isValueEqual':
+                            if (param.name === 'obj') {
+                                value = JSON.parse(input.value);
+                            } else if (param.name === 'value') {
+                                // Попробуем распарсить как число, если возможно
+                                const parsed = parseFloat(input.value);
+                                value = isNaN(parsed) ? input.value : parsed;
+                            } else {
+                                value = input.value;
+                            }
+                            break;
+                        case 'countNegatives':
+                        case 'doubleElements':
+                            if (param.name === 'array') {
+                                value = input.value.split(',').map(item => {
+                                    const num = parseFloat(item.trim());
+                                    return isNaN(num) ? item.trim() : num;
+                                });
+                            } else {
+                                value = input.value;
+                            }
+                            break;
+                        default:
+                            value = input.type === 'checkbox' ? input.checked : input.value;
+                    }
+                    
+                    params.push(value);
+                });
+                
+                // Выполнить функцию
+                let result;
+                switch (currentFunction) {
+                    case 'multiply':
+                        result = multiply(params[0], params[1]);
+                        break;
+                    case 'repeatTwice':
+                        result = repeatTwice(params[0]);
+                        break;
+                    case 'andNot':
+                        result = andNot(params[0], params[1]);
+                        break;
+                    case 'isValueEqual':
+                        result = isValueEqual(params[0], params[1], params[2]);
+                        break;
+                    case 'createArray':
+                        result = createArray(params[0], params[1]);
+                        break;
+                    case 'countNegatives':
+                        result = countNegatives(params[0]);
+                        break;
+                    case 'doubleElements':
+                        result = doubleElements(params[0]);
+                        break;
+                }
+                
+                // Показать результат
+                document.getElementById('resultOutput').innerHTML = `
+                    <strong>Вызов функции:</strong> ${currentFunction}(${params.map(p => 
+                        typeof p === 'object' ? JSON.stringify(p) : 
+                        typeof p === 'string' ? `"${p}"` : p
+                    ).join(', ')})
+                    <br><br>
+                    <strong>Результат:</strong> <span style="color: #27ae60; font-size: 20px;">${formatResult(result)}</span>
+                    <br><br>
+                    <strong>Тип результата:</strong> ${typeof result}
+                `;
+                
+                // Показать результат в консоли
+                console.log(`Выполнено: ${currentFunction}(${params.join(', ')}) =`, result);
+                document.getElementById('consoleOutput').innerHTML = 
+                    `✅ Проверьте консоль (F12) для подробной информации`;
+                
+                document.getElementById('resultContainer').style.display = 'block';
+                
+            } catch (error) {
+                document.getElementById('resultOutput').innerHTML = `
+                    <span style="color: #e74c3c;">❌ Ошибка: ${error.message}</span>
+                `;
+                document.getElementById('consoleOutput').innerHTML = 
+                    `🔍 Детали ошибки в консоли (F12)`;
+                console.error('Ошибка выполнения:', error);
+                document.getElementById('resultContainer').style.display = 'block';
+            }
+        }
+        
+        function formatResult(result) {
+            if (typeof result === 'boolean') {
+                return result ? 'true' : 'false';
+            }
+            if (Array.isArray(result)) {
+                return `[${result.join(', ')}]`;
+            }
+            if (typeof result === 'object' && result !== null) {
+                return JSON.stringify(result);
+            }
+            if (typeof result === 'string') {
+                return `"${result}"`;
+            }
+            return result;
+        }
+        
+        // Загрузить демо значения для быстрого тестирования
+        window.onload = function() {
+            console.log("✅ Все функции загружены и готовы к тестированию!");
+            console.log("Доступные функции:", Object.keys(functionDescriptions).join(', '));
+            
+            // Автоматически выбрать первую функцию
+            setTimeout(() => {
+                selectFunction('multiply');
+                // Установить демо значения
+                if (document.getElementById('a') && document.getElementById('b')) {
+                    document.getElementById('a').value = '5';
+                    document.getElementById('b').value = '3';
+                }
+            }, 100);
+        };
+    </script>
+</body>
+</html>
